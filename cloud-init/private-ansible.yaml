@@ -1,0 +1,16 @@
+#cloud-config
+package_update: true
+packages:
+  - ansible-core
+  - python3-pip
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/keepalive.conf
+    permissions: "0644"
+    content: |
+      ClientAliveInterval 60
+      ClientAliveCountMax 2
+
+runcmd:
+  - systemctl restart sshd || systemctl restart sshd.service
+  - ansible --version || true
